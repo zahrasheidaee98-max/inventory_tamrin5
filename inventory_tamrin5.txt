@@ -1,0 +1,22 @@
+#tamrin5
+
+def inventory():
+    with open("inventory.txt","r") as file:
+        var_f = file.readlines()
+        var_input_name = input("Please enter the product name:")
+        var_input_count = int(input("Please enter the product count:"))
+        for i in var_f:
+            name, count = i.strip().split(",")
+            count = int(count)
+            if var_input_name == name:
+                print("product exsists")
+                if var_input_count > count:
+                    print("insufficient stock")
+                else:
+                    print(f'{count}')
+                break
+        else:
+            print("product not found")
+
+
+inventory()
